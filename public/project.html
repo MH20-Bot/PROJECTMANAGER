@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProjectManager – Board</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="logo">PROJECT<span>MANAGER</span></div>
+    <nav class="nav-links">
+      <a class="nav-link" href="dashboard.html">Dashboard</a>
+      <a class="nav-link active" id="project-name-nav">Project</a>
+    </nav>
+    <div class="nav-right">
+      <button class="btn btn-ghost" onclick="showInviteMember()">+ Invite</button>
+      <div class="notif-wrap">
+        <button class="btn btn-ghost" onclick="toggleNotifications()">
+          🔔 <span id="notif-count" class="notif-badge" style="display:none">0</span>
+        </button>
+        <div id="notif-dropdown" class="notif-dropdown" style="display:none"></div>
+      </div>
+      <span id="nav-username" class="nav-username"></span>
+      <button class="btn btn-outline" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main style="padding:24px;overflow-x:auto">
+    <div id="board-container" class="board-container">
+      <div class="loading">Loading board...</div>
+    </div>
+  </main>
+</div>
+
+<!-- Create Task Modal -->
+<div id="create-task-modal" class="modal" style="display:none">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2>Add Task</h2>
+      <button class="modal-close" onclick="hideTaskModal()">x</button>
+    </div>
+    <input type="hidden" id="task-board-id" />
+    <div class="field-wrap">
+      <label>Title</label>
+      <input class="input" id="task-title" placeholder="Task title" />
+    </div>
+    <div class="field-wrap" style="margin-top:12px">
+      <label>Description</label>
+      <textarea class="input" id="task-desc" rows="3" placeholder="Task description"></textarea>
+    </div>
+    <div class="field-wrap" style="margin-top:12px">
+      <label>Assign To</label>
+      <select class="input" id="task-assign"></select>
+    </div>
+    <div class="field-wrap" style="margin-top:12px">
+      <label>Priority</label>
+      <select class="input" id="task-priority">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+    </div>
+    <div class="field-wrap" style="margin-top:12px">
+      <label>Due Date</label>
+      <input class="input" id="task-due" type="date" />
+    </div>
+    <div style="display:flex;gap:8px;margin-top:16px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="hideTaskModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="createTask()">Add Task</button>
+    </div>
+  </div>
+</div>
+
+<!-- Task Detail Modal -->
+<div id="task-detail-modal" class="modal" style="display:none">
+  <div class="modal-box modal-box-lg">
+    <div class="modal-header">
+      <h2 id="detail-title">Task Detail</h2>
+      <button class="modal-close" onclick="hideTaskDetail()">x</button>
+    </div>
+    <div id="task-detail-content"></div>
+  </div>
+</div>
+
+<!-- Invite Member Modal -->
+<div id="invite-modal" class="modal" style="display:none">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2>Invite Member</h2>
+      <button class="modal-close" onclick="hideInviteMember()">x</button>
+    </div>
+    <div class="field-wrap">
+      <label>Username</label>
+      <input class="input" id="invite-username" placeholder="Enter username" />
+    </div>
+    <div style="display:flex;gap:8px;margin-top:16px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="hideInviteMember()">Cancel</button>
+      <button class="btn btn-primary" onclick="inviteMember()">Invite</button>
+    </div>
+    <div id="invite-msg" style="margin-top:8px;font-size:13px;color:var(--green)"></div>
+  </div>
+</div>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
